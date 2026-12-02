@@ -2,8 +2,8 @@ schema_version: 1
 
 context:
   name: rocksdb
-  version: "11.13.2"
-  build_number: 3
+  version: "11.14.0"
+  build_number: 0
 
 package:
   name: rocksdb
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://github.com/facebook/rocksdb/archive/v${{ version }}.tar.gz
-  sha256: 6f12f408c4876175b1de73cfefcdd1baf0001ad8d799c1a09320d96e4fd213b5
+  sha256: a3a87c445afaa04f4ba3b3d748c2034f1d63a70ae21bcd02c072f7b30e79f5ae
   target_directory: src
 
 build:
