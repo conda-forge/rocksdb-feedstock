@@ -1,10 +1,15 @@
 echo on
 
-set "GFLAGS_LIB_RELEASE=%LIBRARY_PREFIX%\lib\gflags.lib"
-set "SNAPPY_LIB_RELEASE=%LIBRARY_PREFIX%\lib\snappy.lib"
-set "ZLIB_LIB_RELEASE=%LIBRARY_PREFIX%\lib\zlib.lib"
-set "LZ4_LIB_RELEASE=%LIBRARY_PREFIX%\lib\lz4.lib"
-set "ZSTD_LIB_RELEASE=%LIBRARY_PREFIX%\lib\zstd.lib"
+rem thirdparty.inc exports these paths to static consumers. Resolve them at import time.
+rem this workaround can be removed if https://github.com/meta/rocksdb/pull/16102 is merged.
+set "libdir=$<BUILD_INTERFACE:%LIBRARY_PREFIX:\=/%>$<INSTALL_INTERFACE:$<INSTALL_PREFIX>>/lib"
+for %%C in (RELEASE DEBUG) do (
+    set "GFLAGS_LIB_%%C=%libdir%/gflags.lib"
+    set "SNAPPY_LIB_%%C=%libdir%/snappy.lib"
+    set "ZLIB_LIB_%%C=%libdir%/zlib.lib"
+    set "LZ4_LIB_%%C=%libdir%/lz4.lib"
+    set "ZSTD_LIB_%%C=%libdir%/zstd.lib"
+)
 
 echo Running CMake...
 cmake -GNinja ^
